@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix Guys Services - Orlando Handyman & TV Mounting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wood-light: #e0c9a6;
+            --wood-medium: #c19a6b;
+            --wood-dark: #8b4513;
+            --metal-light: #d4d4d8;
+            --metal-medium: #a1a1aa;
+            --metal-dark: #71717a;
+            --toolbox-red: #dc2626;
+            --tool-yellow: #f59e0b;
+            --tool-blue: #3b82f6;
+            --tool-green: #10b981;
+            --paper: #fefce8;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            --inset-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
+            --bevel: 5px 5px 15px rgba(0, 0, 0, 0.2), -5px -5px 15px rgba(255, 255, 255, 0.7);
+            --bevel-inset: inset 3px 3px 8px rgba(0, 0, 0, 0.2), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="%23f5f7fa"/><path d="M0 50 L50 0 L100 50 L50 100 Z" fill="%23e4e8f0" opacity="0.2"/></svg>');
+            background-size: 200px 200px;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Animated Background Elements */
+        .bg-tools {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-tool {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        .tool-1 { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%233b82f6"><path d="M11 21h2v-2h-2v2zm-4-4h2v-2H7v2zm8 0h2v-2h-2v2zm-4-4h2v-2h-2v2zm8 0h2v-2h-2v2zM7 9h2V7H7v2zm8 0h2V7h-2v2zm-4-4h2V3h-2v2zm8 0h2V3h-2v2z"/></svg>'); }
+        .tool-2 { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23dc2626"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v4h-2v-2.5z"/></svg>'); }
+        .tool-3 { background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23f59e0b"><path d="M21.66 10.37l-1.53 1.53-1.41-1.41 1.53-1.53a7 7 0 0 0-9.9-9.9l-1.53 1.53-1.41-1.41L3.37 2.34a7 7 0 0 0 0 9.9l1.53 1.53-1.41 1.41-1.53-1.53a7 7 0 0 0 0 9.9 7 7 0 0 0 9.9 0l1.53-1.53 1.41 1.41-1.53 1.53a7 7 0 0 0 9.9-9.9zm-5.07 5.07a3 3 0 1 1-4.24-4.24 3 3 0 0 1 4.24 4.24z"/></svg>'); }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(0px) rotate(180deg); }
+            75% { transform: translateY(20px) rotate(270deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+
+        /* Header - Toolbox Design */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            z-index: 1000;
+            background: linear-gradient(145deg, var(--toolbox-red), #b91c1c);
+            border-radius: 15px;
+            padding: 12px 25px;
+            box-shadow: var(--shadow), 0 5px 15px rgba(220, 38, 38, 0.4);
+            border: 3px solid #991b1b;
+            border-top: 6px solid #dc2626;
+            transition: var(--transition);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(145deg, var(--tool-yellow), #d97706);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--bevel);
+            border: 2px solid #f59e0b;
+            animation: tool-shake 3s infinite;
+        }
+
+        @keyframes tool-shake {
+            0%, 90%, 100% { transform: rotate(0deg); }
+            92% { transform: rotate(5deg); }
+            96% { transform: rotate(-5deg); }
+            98% { transform: rotate(2deg); }
+        }
+
+        .logo h1 {
+            font-size: 1.4rem;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Hero Section - Workshop Table Design */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            position: relative;
+        }
+
+        .hero-table {
+            background: linear-gradient(145deg, var(--wood-medium), var(--wood-dark));
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: var(--shadow), var(--inset-shadow);
+            border: 12px solid var(--wood-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* 3D Tool Button */
+        .btn-tool {
+            position: relative;
+            padding: 16px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--bevel);
+            min-height: 54px;
+        }
+
+        .btn-tool::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border-radius: 8px;
+            background: inherit;
+            filter: brightness(1.2);
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, var(--tool-blue), #1d4ed8);
+            color: white;
+            border: 2px solid #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(145deg, var(--tool-green), #0d9488);
+            color: white;
+            border: 2px solid #0d9488;
+        }
+
+        /* 3D Tool Shelf */
+        .tool-shelf {
+            background: linear-gradient(145deg, var(--wood-light), var(--wood-medium));
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow), var(--inset-shadow);
+            border: 6px solid var(--wood-dark);
+            position: relative;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .tool-item {
+            background: linear-gradient(145deg, var(--metal-light), var(--metal-medium));
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--bevel);
+            border: 2px solid var(--metal-dark);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 12px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--tool-blue);
+            box-shadow: var(--bevel);
+            border: 2px solid var(--metal-light);
+        }
+
+        /* Services Section */
+        .services {
+            position: relative;
+        }
+
+        .pegboard {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow), var(--inset-shadow);
+            border: 15px solid #0f172a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: inline-block;
+            padding: 0 25px;
+        }
+
+        .title-tape {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            height: 70px;
+            background: linear-gradient(45deg, var(--tool-yellow), #fbbf24);
+            border-radius: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: -1;
+            border: 4px solid #d97706;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, var(--paper), #fef9c3);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--bevel), 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 6px solid #fde047;
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, var(--metal-light), var(--metal-medium));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: var(--tool-blue);
+            box-shadow: var(--bevel);
+            border: 4px solid var(--metal-dark);
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 80px 0;
+        }
+
+        .digital-toolbox {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: var(--shadow), var(--inset-shadow);
+            border: 12px solid #334155;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .video-item {
+            background: linear-gradient(145deg, #334155, #1e293b);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--bevel);
+            border: 4px solid #475569;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .video-preview {
+            width: 100%;
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(59, 130, 246, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .video-info {
+            padding: 20px;
+            color: white;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            transition: var(--transition);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            background: #1e293b;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-content video,
+        .lightbox-content img {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: rgba(220, 38, 38, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        /* Contact Form */
+        .contact-form-container {
+            background: linear-gradient(145deg, var(--paper), #fef9c3);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow), var(--inset-shadow);
+            border: 12px solid #fde047;
+            position: relative;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            background: white;
+            border: 2px solid var(--metal-medium);
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            box-shadow: var(--bevel-inset);
+            transition: var(--transition);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(145deg, var(--wood-dark), #5a2d0c);
+            padding: 60px 0 30px;
+            border-top: 15px solid var(--wood-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h3 {
+            color: var(--tool-yellow);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Cursor */
+        .cursor-tool {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            background: var(--tool-yellow);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: multiply;
+            opacity: 0.7;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s;
+            box-shadow: 0 0 20px var(--tool-yellow);
+        }
+
+        /* ====== MOBILE RESPONSIVE STYLES ====== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            /* Mobile Header */
+            header {
+                top: 10px;
+                width: 95%;
+                padding: 10px 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2rem;
+            }
+            
+            /* Mobile Navigation */
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 90%;
+                background: linear-gradient(145deg, var(--toolbox-red), #b91c1c);
+                border-radius: 15px;
+                padding: 15px;
+                flex-direction: column;
+                gap: 10px;
+                z-index: 1001;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                border: 3px solid #991b1b;
+                display: none;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav a {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+                padding: 12px;
+            }
+            
+            /* Mobile Hero */
+            .hero {
+                padding-top: 120px;
+                padding-bottom: 60px;
+            }
+            
+            .hero-table {
+                padding: 25px;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+            
+            .hero-text p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn-tool {
+                padding: 14px 20px;
+                font-size: 0.95rem;
+                justify-content: center;
+            }
+            
+            /* Mobile Tools */
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .tool-shelf {
+                padding: 20px;
+            }
+            
+            .tool-item {
+                padding: 15px;
+            }
+            
+            .tool-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            /* Mobile Services */
+            .pegboard {
+                padding: 25px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .title-tape {
+                width: 250px;
+                height: 50px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .service-card {
+                padding: 20px;
+            }
+            
+            .service-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+            
+            /* Mobile Videos */
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .video-preview {
+                height: 160px;
+            }
+            
+            /* Mobile Gallery */
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            /* Mobile Contact */
+            .contact-form-container {
+                padding: 25px;
+            }
+            
+            .form-control {
+                padding: 14px;
+                font-size: 16px;
+            }
+            
+            /* Mobile Footer */
+            footer {
+                padding: 40px 0 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            /* Hide cursor on mobile */
+            .cursor-tool {
+                display: none;
+            }
+            
+            /* Reduce floating tools opacity on mobile */
+            .floating-tool {
+                opacity: 0.05;
+                width: 30px;
+                height: 30px;
+            }
+            
+            /* Disable 3D animations on mobile */
+            .tool-shelf {
+                transform: none !important;
+            }
+            
+            /* Touch-friendly hover states */
+            .service-card:active,
+            .tool-item:active,
+            .video-item:active,
+            .gallery-item:active,
+            .btn-tool:active {
+                transform: scale(0.98);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 1.7rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .btn-tool {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* iOS specific fixes */
+        @supports (-webkit-touch-callout: none) {
+            .hero {
+                min-height: -webkit-fill-available;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Tools -->
+    <div class="bg-tools">
+        <div class="floating-tool tool-1" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="floating-tool tool-2" style="top: 30%; left: 85%; animation-delay: 5s;"></div>
+        <div class="floating-tool tool-3" style="top: 70%; left: 10%; animation-delay: 10s;"></div>
+        <div class="floating-tool tool-1" style="top: 85%; left: 80%; animation-delay: 15s;"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-tool"></div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="lightbox-media"></div>
+            <div class="lightbox-info">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header - Toolbox -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h1>Fix Guys Services</h1>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul id="navMenu">
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#services"><i class="fas fa-tv"></i> Services</a></li>
+                        <li><a href="#videos"><i class="fas fa-play-circle"></i> Videos</a></li>
+                        <li><a href="#gallery"><i class="fas fa-images"></i> Gallery</a></li>
+                        <li><a href="#contact"><i class="fas fa-phone"></i> Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - Workshop Table -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-table">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Orlando's Premium Handyman & TV Mounting Experts</h1>
+                        <p>Experience the difference with our professional, tactile approach to home services. Every job feels like craftsmanship, with attention to detail you can see and touch.</p>
+                        
+                        <div class="hero-buttons">
+                            <button class="btn-tool btn-primary" onclick="animateToolClick(this)">
+                                <i class="fas fa-hammer"></i>
+                                Book Service Now
+                            </button>
+                            <a href="tel:4075553491" class="btn-tool btn-secondary" onclick="animateToolClick(this)">
+                                <i class="fas fa-phone"></i>
+                                Call: (407) 555-FIX1
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-shelf">
+                        <div class="tools-grid">
+                            <div class="tool-item" onclick="animateTool(this)">
+                                <div class="tool-icon">
+                                    <i class="fas fa-tv"></i>
+                                </div>
+                                <h3>TV Mounting</h3>
+                            </div>
+                            <div class="tool-item" onclick="animateTool(this)">
+                                <div class="tool-icon">
+                                    <i class="fas fa-couch"></i>
+                                </div>
+                                <h3>Furniture Assembly</h3>
+                            </div>
+                            <div class="tool-item" onclick="animateTool(this)">
+                                <div class="tool-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h3>Electrical Work</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section - Pegboard -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="pegboard">
+                <div class="section-title">
+                    <div class="title-tape"></div>
+                    <h2>Our Professional Services</h2>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card" onclick="animateCard(this)">
+                        <div class="service-icon">
+                            <i class="fas fa-tv"></i>
+                        </div>
+                        <h3>Professional TV Mounting</h3>
+                        <p>Secure mounting for all TV sizes with hidden cable management. We handle drywall, concrete, and brick walls with precision.</p>
+                        <div class="service-features">
+                            <p><i class="fas fa-check-circle"></i> Flat, tilt & full-motion mounts</p>
+                            <p><i class="fas fa-check-circle"></i> Soundbar & shelf installation</p>
+                            <p><i class="fas fa-check-circle"></i> Same-day service available</p>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card" onclick="animateCard(this)">
+                        <div class="service-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h3>Furniture Assembly</h3>
+                        <p>Expert assembly of IKEA, Wayfair, Amazon furniture. We bring all tools and expertise for perfect results.</p>
+                        <div class="service-features">
+                            <p><i class="fas fa-check-circle"></i> Beds, desks, wardrobes</p>
+                            <p><i class="fas fa-check-circle"></i> Office & outdoor furniture</p>
+                            <p><i class="fas fa-check-circle"></i> Disassembly for moves</p>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card" onclick="animateCard(this)">
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Electrical Services</h3>
+                        <p>Safe, reliable electrical work from fixture installation to wiring repairs. Fully licensed and insured.</p>
+                        <div class="service-features">
+                            <p><i class="fas fa-check-circle"></i> Light fixture installation</p>
+                            <p><i class="fas fa-check-circle"></i> Ceiling fan installation</p>
+                            <p><i class="fas fa-check-circle"></i> Power socket repairs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section - Digital Toolbox -->
+    <section class="video-section" id="videos">
+        <div class="container">
+            <div class="digital-toolbox">
+                <div class="section-title">
+                    <h2 style="color: white;">Instructional Videos</h2>
+                    <p style="color: rgba(255, 255, 255, 0.8); text-align: center;">Watch our experts demonstrate proper installation techniques</p>
+                </div>
+                
+                <div class="video-grid">
+                    <div class="video-item" onclick="openVideo('https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-carpenter-sanding-a-piece-of-wood-43119-large.mp4', 'TV Wall Mounting Tutorial', 'Professional TV mounting with hidden cable management system')">
+                        <div class="video-preview">
+                            <video muted loop playsinline>
+                                <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-carpenter-sanding-a-piece-of-wood-43119-large.mp4" type="video/mp4">
+                            </video>
+                            <div class="video-play-btn">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>TV Wall Mounting Tutorial</h3>
+                            <p>Learn how to properly mount a TV on drywall with stud finding and cable management</p>
+                            <small><i class="fas fa-clock"></i> 2:45 min</small>
+                        </div>
+                    </div>
+                    
+                    <div class="video-item" onclick="openVideo('https://assets.mixkit.co/videos/preview/mixkit-man-repairing-a-light-bulb-43118-large.mp4', 'Furniture Assembly Guide', 'Step-by-step furniture assembly techniques')">
+                        <div class="video-preview">
+                            <video muted loop playsinline>
+                                <source src="https://assets.mixkit.co/videos/preview/mixkit-man-repairing-a-light-bulb-43118-large.mp4" type="video/mp4">
+                            </video>
+                            <div class="video-play-btn">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Furniture Assembly Guide</h3>
+                            <p>Watch proper techniques for assembling flat-pack furniture safely and efficiently</p>
+                            <small><i class="fas fa-clock"></i> 3:20 min</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section - Project Photos -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="digital-toolbox">
+                <div class="section-title">
+                    <h2 style="color: white;">Project Gallery</h2>
+                    <p style="color: rgba(255, 255, 255, 0.8); text-align: center;">Real projects completed for satisfied customers in Orlando</p>
+                </div>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openImage('https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'Living Room TV Installation', '75" Samsung TV mounted above fireplace with soundbar')">
+                        <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Living Room TV" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Living Room Setup</h4>
+                            <p>75" TV with soundbar installation</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" onclick="openImage('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'Drawing room Furniture', 'Complete Drawing room set assembly including bed frame and nightstands')">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Drawing room Furniture" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Master Bedroom Suite</h4>
+                            <p>Complete furniture assembly</p>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item" onclick="openImage('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 'Our Professional Worker', 'Professional installation')">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ceiling Fan" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Ceiling Fan Installation</h4>
+                            <p>With remote control setup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - Clipboard -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-form-container">
+                <div class="section-title">
+                    <h2>Contact Us Today</h2>
+                    <p style="text-align: center; color: #666;">Get a free estimate for your project</p>
+                </div>
+                
+                <form id="contactForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" placeholder="(407) 555-1234" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Service Needed</label>
+                        <select class="form-control" required>
+                            <option value="">Select a service</option>
+                            <option value="tv-mounting">TV Mounting</option>
+                            <option value="furniture">Furniture Assembly</option>
+                            <option value="electrical">Electrical Services</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Project Details</label>
+                        <textarea class="form-control" rows="4" placeholder="Describe your project..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-tool btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Tool Bench -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-tools"></i>
+                        Fix Guys Services
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.8;">
+                        Professional handyman and TV mounting services in Orlando, FL. 
+                        We bring craftsmanship and attention to detail to every job.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#videos"><i class="fas fa-chevron-right"></i> Videos</a></li>
+                        <li><a href="#gallery"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><a href="tel:4075553491"><i class="fas fa-phone"></i> (407) 555-FIX1</a></li>
+                        <li><a href="mailto:info@fixguyservices.com"><i class="fas fa-envelope"></i> info@fixguyservices.com</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Orlando, FL</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Fix Guys Services - Orlando Handyman & TV Mounting. All rights reserved.</p>
+                <p style="margin-top: 10px;">Licensed · Insured · Professional</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 3D Animation Canvas -->
+    <canvas id="tool-animation"></canvas>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Custom Cursor Animation
+        const cursor = document.querySelector('.cursor-tool');
+        if (cursor) {
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursor, {
+                    x: e.clientX,
+                    y: e.clientY,
+                    duration: 0.1,
+                    ease: "power2.out"
+                });
+            });
+        }
+        
+        // Lightbox functionality
+        function openVideo(videoUrl, title, description) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxMedia = document.getElementById('lightbox-media');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxDescription = document.getElementById('lightbox-description');
+            
+            lightboxMedia.innerHTML = `
+                <video controls autoplay playsinline style="width: 100%;">
+                    <source src="${videoUrl}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            `;
+            
+            lightboxTitle.textContent = title;
+            lightboxDescription.textContent = description;
+            lightbox.style.display = 'flex';
+            
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function openImage(imageUrl, title, description) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxMedia = document.getElementById('lightbox-media');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxDescription = document.getElementById('lightbox-description');
+            
+            lightboxMedia.innerHTML = `<img src="${imageUrl}" alt="${title}" style="width: 100%;">`;
+            lightboxTitle.textContent = title;
+            lightboxDescription.textContent = description;
+            lightbox.style.display = 'flex';
+            
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxMedia = document.getElementById('lightbox-media');
+            
+            const video = lightboxMedia.querySelector('video');
+            if (video) {
+                video.pause();
+                video.currentTime = 0;
+            }
+            
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close lightbox on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+        
+        // Close lightbox when clicking outside
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('lightbox')) {
+                closeLightbox();
+            }
+        });
+        
+        // Play video previews on hover (only on desktop)
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.video-preview video').forEach(video => {
+                video.addEventListener('mouseenter', () => {
+                    video.play();
+                });
+                
+                video.addEventListener('mouseleave', () => {
+                    video.pause();
+                    video.currentTime = 0;
+                });
+            });
+        }
+        
+        // Animation functions
+        function animateTool(element) {
+            gsap.to(element, {
+                y: -10,
+                rotationY: 180,
+                duration: 0.3,
+                ease: "back.out(1.7)",
+                onComplete: () => {
+                    gsap.to(element, {
+                        y: 0,
+                        duration: 0.3,
+                        ease: "bounce.out"
+                    });
+                }
+            });
+        }
+        
+        function animateCard(card) {
+            gsap.to(card, {
+                scale: 0.98,
+                duration: 0.2,
+                yoyo: true,
+                repeat: 1
+            });
+        }
+        
+        function animateToolClick(button) {
+            gsap.to(button, {
+                scale: 0.95,
+                duration: 0.1,
+                yoyo: true,
+                repeat: 1
+            });
+        }
+        
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const button = event.target.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
+                button.style.background = 'linear-gradient(145deg, #10b981, #0d9488)';
+                
+                setTimeout(() => {
+                    event.target.reset();
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    button.style.background = 'linear-gradient(145deg, #3b82f6, #1d4ed8)';
+                }, 2000);
+            }, 1500);
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            // Auto-hide mobile menu on resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
